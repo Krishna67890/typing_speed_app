@@ -1,0 +1,289 @@
+/* ThemeToggle.css */
+:root {
+  /* Light theme (default) */
+  --light-bg-primary: #f8f9fa;
+  --light-bg-secondary: #ffffff;
+  --light-text-primary: #212529;
+  --light-text-secondary: #6c757d;
+  --light-accent: #4dabf7;
+  --light-border: #dee2e6;
+  --light-shadow: rgba(0, 0, 0, 0.1);
+  
+  /* Dark theme */
+  --dark-bg-primary: #121212;
+  --dark-bg-secondary: #1e1e1e;
+  --dark-text-primary: #e9ecef;
+  --dark-text-secondary: #adb5bd;
+  --dark-accent: #339af0;
+  --dark-border: #495057;
+  --dark-shadow: rgba(0, 0, 0, 0.3);
+  
+  /* High contrast theme */
+  --contrast-bg-primary: #000000;
+  --contrast-bg-secondary: #111111;
+  --contrast-text-primary: #ffffff;
+  --contrast-text-secondary: #cccccc;
+  --contrast-accent: #ffff00;
+  --contrast-border: #ffffff;
+  --contrast-shadow: rgba(255, 255, 255, 0.3);
+  
+  /* Terminal theme */
+  --terminal-bg-primary: #1a1a1a;
+  --terminal-bg-secondary: #000000;
+  --terminal-text-primary: #00ff00;
+  --terminal-text-secondary: #008800;
+  --terminal-accent: #00ff00;
+  --terminal-border: #00ff00;
+  --terminal-shadow: rgba(0, 255, 0, 0.2);
+  
+  /* Common variables */
+  --transition-speed: 0.3s;
+  --border-radius: 8px;
+}
+
+/* Theme application */
+[data-theme="light"] {
+  --bg-primary: var(--light-bg-primary);
+  --bg-secondary: var(--light-bg-secondary);
+  --text-primary: var(--light-text-primary);
+  --text-secondary: var(--light-text-secondary);
+  --accent: var(--light-accent);
+  --border: var(--light-border);
+  --shadow: var(--light-shadow);
+}
+
+[data-theme="dark"] {
+  --bg-primary: var(--dark-bg-primary);
+  --bg-secondary: var(--dark-bg-secondary);
+  --text-primary: var(--dark-text-primary);
+  --text-secondary: var(--dark-text-secondary);
+  --accent: var(--dark-accent);
+  --border: var(--dark-border);
+  --shadow: var(--dark-shadow);
+}
+
+[data-theme="contrast"] {
+  --bg-primary: var(--contrast-bg-primary);
+  --bg-secondary: var(--contrast-bg-secondary);
+  --text-primary: var(--contrast-text-primary);
+  --text-secondary: var(--contrast-text-secondary);
+  --accent: var(--contrast-accent);
+  --border: var(--contrast-border);
+  --shadow: var(--contrast-shadow);
+}
+
+[data-theme="terminal"] {
+  --bg-primary: var(--terminal-bg-primary);
+  --bg-secondary: var(--terminal-bg-secondary);
+  --text-primary: var(--terminal-text-primary);
+  --text-secondary: var(--terminal-text-secondary);
+  --accent: var(--terminal-accent);
+  --border: var(--terminal-border);
+  --shadow: var(--terminal-shadow);
+}
+
+/* Theme toggle styles */
+.theme-toggle-container {
+  position: relative;
+  z-index: 1000;
+}
+
+.theme-selector {
+  position: relative;
+  width: 140px;
+}
+
+.theme-selector-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 12px;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all var(--transition-speed);
+  box-shadow: 0 2px 5px var(--shadow);
+}
+
+.theme-selector-toggle:hover {
+  background-color: var(--bg-primary);
+  border-color: var(--accent);
+}
+
+.current-theme-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  transition: all var(--transition-speed);
+}
+
+.theme-icon.light {
+  background-color: #ffce45;
+  box-shadow: 0 0 5px #ffce45;
+}
+
+.theme-icon.dark {
+  background-color: #495057;
+  box-shadow: 0 0 5px #495057;
+}
+
+.theme-icon.contrast {
+  background-color: #ffff00;
+  box-shadow: 0 0 5px #ffff00;
+}
+
+.theme-icon.terminal {
+  background-color: #00ff00;
+  box-shadow: 0 0 5px #00ff00;
+}
+
+.dropdown-arrow {
+  font-size: 10px;
+  transition: transform var(--transition-speed);
+}
+
+.theme-selector.expanded .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+.theme-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 5px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 12px var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all var(--transition-speed);
+  z-index: 1000;
+}
+
+.theme-selector.expanded .theme-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.theme-list {
+  list-style: none;
+  padding: 5px;
+  margin: 0;
+}
+
+.theme-option {
+  margin: 0;
+  padding: 0;
+}
+
+.theme-button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 8px 10px;
+  background: transparent;
+  border: none;
+  border-radius: calc(var(--border-radius) - 2px);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s;
+  gap: 8px;
+}
+
+.theme-button:hover {
+  background-color: var(--bg-primary);
+}
+
+.theme-button.active {
+  background-color: var(--accent);
+  color: var(--bg-secondary);
+}
+
+.theme-indicator {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.theme-button.light .theme-indicator {
+  background-color: #ffce45;
+  box-shadow: 0 0 3px #ffce45;
+}
+
+.theme-button.dark .theme-indicator {
+  background-color: #495057;
+  box-shadow: 0 0 3px #495057;
+}
+
+.theme-button.contrast .theme-indicator {
+  background-color: #ffff00;
+  box-shadow: 0 0 3px #ffff00;
+}
+
+.theme-button.terminal .theme-indicator {
+  background-color: #00ff00;
+  box-shadow: 0 0 3px #00ff00;
+}
+
+.theme-name {
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+/* Focus styles for accessibility */
+.theme-selector-toggle:focus,
+.theme-button:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Animation for theme transitions */
+* {
+  transition: background-color var(--transition-speed), 
+              color var(--transition-speed), 
+              border-color var(--transition-speed);
+}
+
+/* Typing speed app specific styles */
+.typing-app {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+/* Example of how to use the CSS variables in your app */
+.text-display {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 20px;
+  border-radius: var(--border-radius);
+  box-shadow: 0 2px 10px var(--shadow);
+}
+
+.keyboard {
+  border-top: 1px solid var(--border);
+  background-color: var(--bg-secondary);
+}
+
+.stats {
+  color: var(--text-secondary);
+}
+
+.highlight {
+  color: var(--accent);
+}

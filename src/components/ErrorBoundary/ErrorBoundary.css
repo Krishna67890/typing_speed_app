@@ -1,0 +1,60 @@
+/* src/components/ErrorBoundary/ErrorBoundary.css */
+.error-boundary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background-color: #f5f5f5;
+}
+
+.error-content {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  max-width: 600px;
+  text-align: center;
+}
+
+.error-content h2 {
+  color: #d32f2f;
+  margin-bottom: 15px;
+}
+
+.error-details {
+  margin: 20px 0;
+  text-align: left;
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 4px;
+  border-left: 4px solid #d32f2f;
+}
+
+.error-details summary {
+  cursor: pointer;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.error-details pre {
+  white-space: pre-wrap;
+  font-size: 12px;
+  color: #666;
+  overflow-x: auto;
+}
+
+.reload-button {
+  background-color: #2196f3;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+.reload-button:hover {
+  background-color: #0b7dda;
+}
